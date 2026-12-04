@@ -65,7 +65,31 @@ it.each(['game', 'stream'])('emits roll and chat events with the author on /%s w
 	fireOverlayTrigger.mockClear();
 	handler({ author: author.id, speaker: message.speaker, whisper: [], isRoll: true, rolls: [roll] });
 	expect(fireOverlayTrigger.mock.calls[0][1].user).toBe(author);
+	expect(fireOverlayTrigger.mock.calls[0][1].label).toBe('Roll');
 	fireOverlayTrigger.mockClear();
 	handler({ author, whisper: ['gm'], isRoll: true, rolls: [roll] });
 	expect(fireOverlayTrigger).not.toHaveBeenCalled();
+});
+
+it.each([
+	['ru', { has: (key: string) => key === 'obs-utils.strings.rollLabelFallback', localize: () => 'Бросок' }, 'Бросок'],
+	['en', { has: (key: string) => key === 'obs-utils.strings.rollLabelFallback', localize: () => 'Roll' }, 'Roll'],
+	['no has()', { localize: (key: string) => key }, 'Roll'],
+])('labels a roll without flavor in the language of this client (%s)', async (_lang, i18n, label) => {
+	vi.resetModules();
+	const callbacks = new Map<string, (...args: any[]) => void>();
+	vi.stubGlobal('Hooks', { once: vi.fn(), on: (key: string, callback: (...args: any[]) => void) => callbacks.set(key, callback) });
+	const fireOverlayTrigger = vi.fn();
+	vi.stubGlobal('game', {
+		view: 'stream',
+		modules: { get: () => ({ api: { fireOverlayTrigger } }) },
+		users: new Map(),
+		actors: new Map(),
+		i18n,
+	});
+	await import('../index.ts');
+	await vi.waitFor(() => expect(callbacks.has('createChatMessage')).toBe(true));
+	const roll = { total: 4, formula: '2d6', dice: [] };
+	callbacks.get('createChatMessage')!({ author: { name: 'Player' }, speaker: {}, whisper: [], isRoll: true, rolls: [roll], flavor: '' });
+	expect(fireOverlayTrigger.mock.calls[0][1].label).toBe(label);
 });

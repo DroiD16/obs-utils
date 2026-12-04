@@ -26,6 +26,13 @@ async function loadPolyfillsIfNeeded() {
 	}
 }
 
+// Label of a roll whose chat message has no flavor, in the language of this client.
+function rollLabelFallback(): string {
+	const i18n = (game as ReadyGame | undefined)?.i18n;
+	const key = 'obs-utils.strings.rollLabelFallback';
+	return i18n?.has?.(key) ? i18n.localize(key) : 'Roll';
+}
+
 async function start() {
 	await loadPolyfillsIfNeeded();
 	removeBG();
@@ -129,7 +136,7 @@ async function start() {
 				formula,
 				shortFormula: shortRollFormula(formula),
 				flavor: String(message.flavor ?? ''),
-				label: shortRollLabel(String(message.flavor ?? '')),
+				label: shortRollLabel(String(message.flavor ?? ''), rollLabelFallback()),
 				isCritical: firstD20 === 20,
 				isFumble: firstD20 === 1,
 			});

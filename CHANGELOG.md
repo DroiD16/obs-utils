@@ -1,3 +1,10 @@
+## Version 5.3.2-roll-queue.2
+
+Based on OBS Utils 5.3.2.
+
+- Short roll labels understand the Russian dnd5e translation (ru-ru module): "Проверка Мудрость (Внимание) (Преимущество)" → "Внимание", "Проверка Харизма" → "Харизма", "Скимитар - Бросок атаки" → "Скимитар", and saves keep "Испытание …" without the roll mode. English and Russian flavors are both recognised on every client, whatever its language. Custom labels that only start with "Проверка" (for example "Проверка на прочность") stay whole.
+- A roll without flavor is labelled in the language of the client that shows the overlay ("Roll", "Бросок"). The /stream page uses its own language setting, which defaults to the server's language, so set Russian there to get "Бросок". Overlay filters that compare `label` with "Roll" should compare `flavor` with an empty string instead.
+
 ## Version 5.3.2-roll-queue.1
 
 Based on OBS Utils 5.3.2. The fork still includes trigger queues, Broadcast Operator, short roll labels, Image by Fill, and the existing translations.

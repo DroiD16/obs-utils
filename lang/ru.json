@@ -38,7 +38,8 @@
 			"levelPolicyPinned": "Оставаться на выбранном этаже",
 			"levelRelativeLowest": "Самый нижний занятый этаж",
 			"levelRelativeMiddle": "Средний занятый этаж",
-			"levelRelativeHighest": "Самый верхний занятый этаж"
+			"levelRelativeHighest": "Самый верхний занятый этаж",
+			"rollLabelFallback": "Бросок"
 		},
 		"applications": {
 			"componentEditors": {

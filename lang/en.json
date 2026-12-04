@@ -38,7 +38,8 @@
 			"levelPolicyPinned": "Stay on a chosen floor",
 			"levelRelativeLowest": "Lowest occupied floor",
 			"levelRelativeMiddle": "Middle occupied floor",
-			"levelRelativeHighest": "Highest occupied floor"
+			"levelRelativeHighest": "Highest occupied floor",
+			"rollLabelFallback": "Roll"
 		},
 		"applications": {
 			"componentEditors": {
